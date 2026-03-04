@@ -1,0 +1,41 @@
+task: bbox
+
+dataset:
+  name: coco2017
+  root: /path/to/coco2017/train2017
+  annotation_train: annotations/instances_train2017.json
+  annotation_val: annotations/instances_val2017.json
+  subset_size: 5000
+  image_size: [640, 640]
+
+model:
+  backbone: resnet
+  vit:
+    image_size: 640
+    patch_size: 16
+    num_layers: 12
+    num_heads: 8
+    hidden_dim: 768
+    mlp_dim: 3072
+    dropout: 0.1
+  resnet:
+    variant: resnet50
+    layers: [3, 4, 6, 3]
+  detection_head:
+    type: simple_bbox
+    num_classes: 80
+
+training:
+  max_epochs: 12
+  batch_size: 4
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  lr_scheduler: cosine
+  seed: 42
+  checkpoint_dir: checkpoints/resnet_bbox/
+  save_best_only: true
+
+evaluation:
+  batch_size: 4
+  metrics: [map, fps]

@@ -1,0 +1,45 @@
+# Claude Code
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# 仮想環境
+.venv/
+venv/
+env/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# モデル・チェックポイント
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# ログ
+logs/
+*.log
+
+# データセット（COCOは大容量のため除外）
+data/
+datasets/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# エディタ
+.vscode/
+.idea/
+*.swp
