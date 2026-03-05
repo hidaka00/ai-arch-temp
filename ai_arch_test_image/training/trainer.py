@@ -58,18 +58,25 @@ class Trainer:
         dc = config.dataset
         image_size = tuple(dc.image_size)  # (H, W)
 
+        # アノテーションパス解決（絶対パスならそのまま、相対なら画像ルートの親から解決）
+        def _resolve(ann_path: str, img_root: str) -> str:
+            p = Path(ann_path)
+            return str(p) if p.is_absolute() else str(Path(img_root).parent / ann_path)
+
+        val_root = dc.val_root if dc.val_root else dc.root.replace("train2017", "val2017")
+
         # DataLoaders
         train_ds = COCODataset(
             root=dc.root,
-            annotation_path=str(Path(dc.root).parent / dc.annotation_train),
+            annotation_path=_resolve(dc.annotation_train, dc.root),
             image_size=image_size,
             train=True,
             subset_size=dc.subset_size,
             seed=config.training.seed,
         )
         val_ds = COCODataset(
-            root=dc.root.replace("train2017", "val2017"),
-            annotation_path=str(Path(dc.root).parent / dc.annotation_val),
+            root=val_root,
+            annotation_path=_resolve(dc.annotation_val, val_root),
             image_size=image_size,
             train=False,
             subset_size=None,

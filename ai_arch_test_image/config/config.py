@@ -79,9 +79,10 @@ class ModelConfig:
 @dataclass
 class DatasetConfig:
     name: str = "coco2017"
-    root: str = ""
-    annotation_train: str = "annotations/instances_train2017.json"
-    annotation_val: str = "annotations/instances_val2017.json"
+    root: str = ""               # train 画像ディレクトリ
+    val_root: str = ""           # val 画像ディレクトリ（省略時は root から自動導出）
+    annotation_train: str = "annotations/instances_train2017.json"  # 絶対パスまたは root の親からの相対パス
+    annotation_val: str = "annotations/instances_val2017.json"      # 絶対パスまたは val_root の親からの相対パス
     subset_size: int | None = None
     image_size: list[int] = field(default_factory=lambda: [640, 640])
 
@@ -180,6 +181,7 @@ def _parse_dataset(d: dict) -> DatasetConfig:
     return DatasetConfig(
         name=d.get("name", "coco2017"),
         root=d.get("root", ""),
+        val_root=d.get("val_root", ""),
         annotation_train=d.get("annotation_train", "annotations/instances_train2017.json"),
         annotation_val=d.get("annotation_val", "annotations/instances_val2017.json"),
         subset_size=d.get("subset_size", None),

@@ -1,0 +1,34 @@
+task: bbox
+
+dataset:
+  name: coco2017
+  root: E:/hidaka/data/coco/train/train2017
+  val_root: E:/hidaka/data/coco/val/val2017
+  annotation_train: E:/hidaka/data/coco/train/annotations/instances_train2017.json
+  annotation_val: E:/hidaka/data/coco/val/annotations/instances_val2017.json
+  subset_size: 100      # 学習サンプル数を絞って動作確認
+  image_size: [320, 320]
+
+model:
+  backbone: resnet
+  resnet:
+    variant: resnet18   # 軽量バリアントで高速確認
+    layers: [2, 2, 2, 2]
+  detection_head:
+    type: simple_bbox
+    num_classes: 80
+
+training:
+  max_epochs: 2
+  batch_size: 4
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  lr_scheduler: none
+  seed: 42
+  checkpoint_dir: checkpoints/quick_test/
+  save_best_only: true
+
+evaluation:
+  batch_size: 4
+  metrics: [map, fps]

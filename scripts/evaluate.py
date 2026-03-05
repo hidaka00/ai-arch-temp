@@ -29,9 +29,15 @@ def main() -> None:
     dc = config.dataset
     image_size = tuple(dc.image_size)
 
+    val_root = dc.val_root if dc.val_root else dc.root.replace("train2017", "val2017")
+
+    def _resolve(ann_path: str, img_root: str) -> str:
+        p = Path(ann_path)
+        return str(p) if p.is_absolute() else str(Path(img_root).parent / ann_path)
+
     val_ds = COCODataset(
-        root=dc.root.replace("train2017", "val2017"),
-        annotation_path=str(Path(dc.root).parent / dc.annotation_val),
+        root=val_root,
+        annotation_path=_resolve(dc.annotation_val, val_root),
         image_size=image_size,
         train=False,
     )
